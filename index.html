@@ -889,6 +889,80 @@
       color: var(--ink-2)
     }
 
+    /* ---------- Meet the speakers: the host card, then a grid of speaker tiles ---------- */
+    .hosts-center .card .pill {
+      justify-self: center
+    }
+
+    .speaker-grid {
+      list-style: none;
+      margin: 40px auto 0;
+      padding: 0;
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 20px
+    }
+
+    .speaker-tile {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      padding: 14px;
+      display: grid;
+      gap: 4px;
+      align-content: start;
+      text-align: center
+    }
+
+    .speaker-tile img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      object-position: 50% 20%;
+      border-radius: 6px;
+      background: var(--gray-2);
+      margin-bottom: 8px
+    }
+
+    .speaker-tile strong {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink)
+    }
+
+    .speaker-tile span {
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--ink-3)
+    }
+
+    @media (max-width:1000px) {
+      .speaker-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+      }
+    }
+
+    @media (max-width:560px) {
+      .speaker-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px
+      }
+
+      .speaker-tile {
+        padding: 10px
+      }
+
+      .speaker-tile strong {
+        font-size: 15px
+      }
+
+      .speaker-tile span {
+        font-size: 13px
+      }
+    }
+
     /* ---------- Presented by (mirrors GIH "Trusted by leaders from") ---------- */
     .logos {
       display: flex;
@@ -1793,16 +1867,72 @@
     <section class="sec sec-gray hosts-center">
       <div class="wrap">
         <div class="sec-head">
-          <p class="label">Hosts</p>
-          <h2>Meet the host</h2>
+          <p class="label">Speakers</p>
+          <h2>Meet the speakers</h2>
         </div>
         <div class="cards">
           <div class="card">
             <img src="images/adam.avif" alt="Adam Shaw">
+            <span class="pill">Host</span>
             <h3>Adam Shaw</h3>
             <p>Founder<br>Grid Innovation Hub<br>Chief Marketing Officer<br>Integ Enterprise Consulting</p>
           </div>
         </div>
+        <ul class="speaker-grid" aria-label="Speakers">
+          <li class="speaker-tile">
+            <img src="images/speakers/lonnie-ratliff.jpg" alt="Lonnie Ratliff" width="400" height="400" loading="lazy">
+            <strong>Lonnie Ratliff</strong>
+            <span>NERC</span>
+          </li>
+          <li class="speaker-tile">
+            <img src="images/speakers/andrew-dressel.jpg" alt="Andrew Dressel" width="400" height="400" loading="lazy">
+            <strong>Andrew Dressel</strong>
+            <span>Charles River Associates</span>
+          </li>
+          <li class="speaker-tile">
+            <!-- Photo to come: replace the src with the real headshot -->
+            <img src="images/placeholder-photo.svg" alt="" width="400" height="400" loading="lazy">
+            <strong>Phycheena Byas</strong>
+            <span>ComEd</span>
+          </li>
+          <li class="speaker-tile">
+            <!-- Photo to come: replace the src with the real headshot -->
+            <img src="images/placeholder-photo.svg" alt="" width="400" height="400" loading="lazy">
+            <strong>Erin Westberg</strong>
+            <span>NextEra Energy Resources</span>
+          </li>
+          <li class="speaker-tile">
+            <img src="images/speakers/gaurav-karandikar.jpg" alt="Gaurav Karandikar" width="400" height="400" loading="lazy">
+            <strong>Gaurav Karandikar</strong>
+            <span>SERC Reliability Corporation</span>
+          </li>
+          <li class="speaker-tile">
+            <img src="images/brian .png" alt="Brian Heinbaugh" width="400" height="400" loading="lazy">
+            <strong>Brian Heinbaugh</strong>
+            <span>Old Dominion Electric Cooperative</span>
+          </li>
+          <li class="speaker-tile">
+            <img src="images/speakers/amit-patel.jpg" alt="Amit Patel" width="400" height="400" loading="lazy">
+            <strong>Amit Patel</strong>
+            <span>Integ</span>
+          </li>
+          <li class="speaker-tile">
+            <img src="images/speakers/terry-bilke.jpg" alt="Terry Bilke" width="400" height="400" loading="lazy">
+            <strong>Terry Bilke</strong>
+            <span>HSI</span>
+          </li>
+          <li class="speaker-tile">
+            <!-- Photo to come: replace the src with the real headshot -->
+            <img src="images/placeholder-photo.svg" alt="" width="400" height="400" loading="lazy">
+            <strong>Nick DePompei</strong>
+            <span>SERC</span>
+          </li>
+          <li class="speaker-tile">
+            <img src="images/speakers/michael-caravaggio.jpg" alt="Michael Caravaggio" width="400" height="400" loading="lazy">
+            <strong>Michael Caravaggio</strong>
+            <span>EPRI</span>
+          </li>
+        </ul>
       </div>
     </section>
 
