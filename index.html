@@ -889,56 +889,99 @@
       color: var(--ink-2)
     }
 
-    /* ---------- Meet the speakers: the host card, then a grid of speaker tiles ---------- */
+    /* ---------- Meet the speakers: host card on the left, speaker tiles on the right ---------- */
     .hosts-center .card .pill {
       justify-self: center
     }
 
-    .speaker-grid {
-      list-style: none;
-      margin: 40px auto 0;
-      padding: 0;
-      max-width: 1100px;
+    /* Both columns are the same height: the host card and the speaker grid stretch to match */
+    .speakers-layout {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 20px
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 32px;
+      align-items: stretch
     }
 
+    /* When the host card is stretched, its photo takes the extra height instead of leaving a gap */
+    .speakers-layout .card {
+      grid-template-rows: minmax(0, 1fr) auto auto auto
+    }
+
+    .speakers-layout .card img {
+      height: 100%;
+      min-height: 0
+    }
+
+    /* Every speaker tile is the same height, in every row */
+    .speaker-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      gap: 14px
+    }
+
+    /* The photo takes all the height the text does not need, so a tile never has empty space
+       at the bottom. The text area is the same size in every tile, which keeps photos equal. */
     .speaker-tile {
       background: var(--white);
       border-radius: var(--radius-card);
-      padding: 14px;
+      padding: 10px;
       display: grid;
-      gap: 4px;
-      align-content: start;
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: 8px;
       text-align: center
     }
 
     .speaker-tile img {
       width: 100%;
-      height: auto;
+      height: 100%;
+      min-height: 0;
       aspect-ratio: 1/1;
       object-fit: cover;
       object-position: 50% 20%;
       border-radius: 6px;
-      background: var(--gray-2);
-      margin-bottom: 8px
+      background: var(--gray-2)
+    }
+
+    .speaker-text {
+      display: grid;
+      gap: 3px;
+      align-content: center;
+      min-height: 76px /* room for a two-line name and a two-line company */
     }
 
     .speaker-tile strong {
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 700;
       line-height: 1.25;
-      color: var(--ink)
+      color: var(--ink);
+      text-wrap: balance
     }
 
     .speaker-tile span {
-      font-size: 14px;
+      font-size: 12.5px;
       line-height: 1.4;
-      color: var(--ink-3)
+      color: var(--ink-3);
+      text-wrap: balance
     }
 
-    @media (max-width:1000px) {
+    /* Narrower desktops: four speakers per row beside the host */
+    @media (max-width:1239px) {
+      .speaker-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+      }
+    }
+
+    /* Tablets and phones: host on top, speakers below */
+    @media (max-width:999px) {
+      .speakers-layout {
+        grid-template-columns: 1fr;
+        gap: 28px
+      }
+
       .speaker-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr))
       }
@@ -948,18 +991,6 @@
       .speaker-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px
-      }
-
-      .speaker-tile {
-        padding: 10px
-      }
-
-      .speaker-tile strong {
-        font-size: 15px
-      }
-
-      .speaker-tile span {
-        font-size: 13px
       }
     }
 
@@ -1870,6 +1901,7 @@
           <p class="label">Speakers</p>
           <h2>Meet the speakers</h2>
         </div>
+        <div class="speakers-layout">
         <div class="cards">
           <div class="card">
             <img src="images/adam.avif" alt="Adam Shaw">
@@ -1881,58 +1913,79 @@
         <ul class="speaker-grid" aria-label="Speakers">
           <li class="speaker-tile">
             <img src="images/speakers/lonnie-ratliff.jpg" alt="Lonnie Ratliff" width="400" height="400" loading="lazy">
-            <strong>Lonnie Ratliff</strong>
-            <span>NERC</span>
+            <div class="speaker-text">
+              <strong>Lonnie Ratliff</strong>
+              <span>NERC</span>
+            </div>
           </li>
           <li class="speaker-tile">
             <img src="images/speakers/andrew-dressel.jpg" alt="Andrew Dressel" width="400" height="400" loading="lazy">
-            <strong>Andrew Dressel</strong>
-            <span>Charles River Associates</span>
+            <div class="speaker-text">
+              <strong>Andrew Dressel</strong>
+              <span>Charles River Associates</span>
+            </div>
           </li>
           <li class="speaker-tile">
             <!-- Photo to come: replace the src with the real headshot -->
             <img src="images/placeholder-photo.svg" alt="" width="400" height="400" loading="lazy">
-            <strong>Phycheena Byas</strong>
-            <span>ComEd</span>
+            <div class="speaker-text">
+              <strong>Phycheena Byas</strong>
+              <span>ComEd</span>
+            </div>
           </li>
           <li class="speaker-tile">
             <!-- Photo to come: replace the src with the real headshot -->
             <img src="images/placeholder-photo.svg" alt="" width="400" height="400" loading="lazy">
-            <strong>Erin Westberg</strong>
-            <span>NextEra Energy Resources</span>
+            <div class="speaker-text">
+              <strong>Erin Westberg</strong>
+              <span>NextEra Energy Resources</span>
+            </div>
           </li>
           <li class="speaker-tile">
             <img src="images/speakers/gaurav-karandikar.jpg" alt="Gaurav Karandikar" width="400" height="400" loading="lazy">
-            <strong>Gaurav Karandikar</strong>
-            <span>SERC Reliability Corporation</span>
+            <div class="speaker-text">
+              <strong>Gaurav Karandikar</strong>
+              <span>SERC Reliability Corporation</span>
+            </div>
           </li>
           <li class="speaker-tile">
             <img src="images/brian .png" alt="Brian Heinbaugh" width="400" height="400" loading="lazy">
-            <strong>Brian Heinbaugh</strong>
-            <span>Old Dominion Electric Cooperative</span>
+            <div class="speaker-text">
+              <strong>Brian Heinbaugh</strong>
+              <span>Old Dominion Electric Cooperative</span>
+            </div>
           </li>
           <li class="speaker-tile">
             <img src="images/speakers/amit-patel.jpg" alt="Amit Patel" width="400" height="400" loading="lazy">
-            <strong>Amit Patel</strong>
-            <span>Integ</span>
+            <div class="speaker-text">
+              <strong>Amit Patel</strong>
+              <span>Integ</span>
+            </div>
           </li>
           <li class="speaker-tile">
             <img src="images/speakers/terry-bilke.jpg" alt="Terry Bilke" width="400" height="400" loading="lazy">
-            <strong>Terry Bilke</strong>
-            <span>HSI</span>
+            <div class="speaker-text">
+              <strong>Terry Bilke</strong>
+              <span>HSI</span>
+            </div>
           </li>
           <li class="speaker-tile">
             <!-- Photo to come: replace the src with the real headshot -->
             <img src="images/placeholder-photo.svg" alt="" width="400" height="400" loading="lazy">
-            <strong>Nick DePompei</strong>
-            <span>SERC</span>
+            <div class="speaker-text">
+              <strong>Nick DePompei</strong>
+              <span>SERC</span>
+            </div>
           </li>
           <li class="speaker-tile">
             <img src="images/speakers/michael-caravaggio.jpg" alt="Michael Caravaggio" width="400" height="400" loading="lazy">
-            <strong>Michael Caravaggio</strong>
-            <span>EPRI</span>
+            <div class="speaker-text">
+              <strong>Michael Caravaggio</strong>
+              <span>EPRI</span>
+            </div>
           </li>
         </ul>
+        </div>
       </div>
     </section>
 
